@@ -1,33 +1,30 @@
 
-The following example illustrates how to create a weather service instance and bind it to the Simple Data Pipe application.
+The following example illustrates how to create an _Insights for Weather_ service instance and bind it to a previously deployed the Simple Data Pipe application.
 
-1. If this is the first time you are using the Cloud Foundry command line interface, download and install the software. 
+1. Open the Bluemix web console and log in using your IBM ID.
 
-  [Open this link](https://github.com/cloudfoundry/cli/releases).
+  [Open this link](https://console.ng.bluemix.net/).
 
-2. Open a command prompt and connect to Bluemix, by following the prompts.
-  ````
-  $ cf login
-  ````
- > Pro Tip: You remain logged in until you explicitly log out using the `cf logout` command. You therefore don't have to log in every time you want to use the command line interface.
+2. Open the __DASHBOARD__.
 
-3. Create a service instance
-  ````
-  $ cf create-service weatherinsights Free weather
-  ````
+3. Select the space into which the Simple Data Pipe application has been deployed.
 
-4. Bind the service instance to the application.
-  ````
-  $ cf bind-service simple-data-pipe weather
-  ````
+ > Pro Tip: If you cannot locate the space, make sure you are using the correct org.
 
-5. Restage the application.
-  ````
-  $ cf restage simple-data-pipe
-  ````
+4. Locate the _Simple Data Pipe_ application tile and click it.
 
-6. Verify that the service instance is bound to the application.
+5. Click __+ ADD A SERVICE OR API__.
 
-  ````
-  $ cf services
-  ````
+6. In the search box enter __Insights for Weather__.
+
+7. Click the _Insights for Weather_ tile.
+
+8. Enter __weather__ as service name.
+
+9. Click __Create__.
+
+10. Confirm that you want to restage the application now.
+
+
+
+
