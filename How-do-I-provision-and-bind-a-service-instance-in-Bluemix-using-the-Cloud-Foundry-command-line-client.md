@@ -1,7 +1,5 @@
-## Using the Bluemix web console
 
-## Using the Cloud Foundry client
-The following example illustrate how to create a weather service instance and bind it to the Simple Data Pipe application.
+The following example illustrates how to create a weather service instance and bind it to the Simple Data Pipe application.
 
 1. If this is the first time you are using the Cloud Foundry command line interface, download and install the software. 
 
