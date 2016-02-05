@@ -11,7 +11,7 @@ The following example illustrate how to create a weather service instance and bi
   ````
   $ cf login
   ````
- > Pro Tip: You remain logged in until you explicitly log out using the `cf logout` command.
+ > Pro Tip: You remain logged in until you explicitly log out using the `cf logout` command. You therefore don't have to log in every time you want to use the command line interface.
 
 3. Create a service instance
   ````
