@@ -6,9 +6,9 @@ Once you've found or created the connector you want, you must install it into yo
 
 Depending on how you like to work and your Simple Data Pipe environment, install your connector in one of 2 ways. You can :
 
-* __install using Bluemix DevOps web interface__ and edit code remotely on  the IBM Bluemix DevOps Services Web interface then deployed.
-*  __install with Cloud Foundry__ and edit code locally then push and deploy to the IBM Bluemix environment.
-
+* __<a href="#bm">install using Bluemix DevOps web interface</a>__ and edit code remotely on  the IBM Bluemix DevOps Services Web interface then deployed.
+* __<a href="#cf">install with Cloud Foundry</a>__ and edit code locally then push and deploy to the IBM Bluemix environment.
+<a name="bm"></a>
 ### Install with Bluemix DevOps web interface
 
 To follow these steps, you first should have deployed Simple Data Pipe to Bluemix, using the __Deploy to Bluemix__ button. When you do so, Bluemix makes the app code available in the IBM Bluemix DevOps Services' Git repository. 
@@ -55,7 +55,7 @@ To install a connector remotely on Bluemix DevOps:
     ![deploy button](http://developer.ibm.com/clouddataservices/wp-content/uploads/sites/47/2016/02/redeploy.png)
 
 The application redeploys. Once deployed, Simple Data Pipe should now include the new connector.
-
+<a name="cf"></a>
 ### Install a Connector Locally with Cloud Foundry
 
 If you prefer working on your local machine, or your Simple Data Pipe deployment doesn't include a Git repo in IBM Bluemix DevOps Services you probably [cloned](https://help.github.com/articles/cloning-a-repository/) the [Simple Data Pipe](https://github.com/ibm-cds-labs/simple-data-pipe) repository locally using the[Cloud Foundry command line interface](https://github.com/cloudfoundry/cli/releases) 
