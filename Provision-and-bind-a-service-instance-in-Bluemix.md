@@ -3,7 +3,7 @@ Create a service instance and bind it to your Simple Data Pipe app in one of 2 w
 
 <ul> 
 <li><a href="#cf">use Cloud Foundry</a><p>or</p></li>
-<li><a href="#bluemix">use the Bluemix web console</a></li>
+<li><a href="#bluemix">use the Bluemix user interface</a></li>
 </ul>
 
 
@@ -44,13 +44,11 @@ The following example illustrates how to create a weather service instance and b
   ````
 
 <a name="bluemix"></a>
-##Use the Bluemix web console
+##Use the Bluemix user interface
 
 The following example illustrates how to create an _Insights for Weather_ service instance and bind it to a previously deployed the Simple Data Pipe application.
 
-1. Open the Bluemix web console and log in using your IBM ID.
-
-  [Open this link](https://console.ng.bluemix.net/).
+1. Open [Bluemix](https://console.ng.bluemix.net/) and log in using your IBM ID.
 
 2. Open the __DASHBOARD__.
 
@@ -62,9 +60,9 @@ The following example illustrates how to create an _Insights for Weather_ servic
 
 5. Click __+ ADD A SERVICE OR API__.
 
-6. In the search box enter the name of the service you want to use, like __Insights for Weather__.
+6. In the search box, enter the name of the service you want to use, like __Insights for Weather__.
 
-7. Click the tile for the desired servie, like _Insights for Weather_.
+7. Click the tile for the desired service, like _Insights for Weather_.
 
 8. Enter a service name, like __weather__.
 
