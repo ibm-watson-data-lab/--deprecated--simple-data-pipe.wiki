@@ -40,9 +40,9 @@ The following example illustrates how to create an environment variable WEATHER 
 <a name="bluemix"></a>
 ##Use the Bluemix user interface
 
-How to create a user-defined environment variable in the Bluemix Web Console (for a previously deployed Simple Data Pipe application).
+How to create a user-defined environment variable in the Bluemix web user interface (for a previously deployed Simple Data Pipe application).
 
-1. [Open the Bluemix web console](https://console.ng.bluemix.net/) and log in using your IBM ID.
+1. [Open Bluemix](https://console.ng.bluemix.net/) and log in using your IBM ID.
 
 2. Open the __DASHBOARD__.
 
