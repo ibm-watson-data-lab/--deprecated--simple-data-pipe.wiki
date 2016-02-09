@@ -109,7 +109,7 @@ The updated Simple Data Pipe is now available in Bluemix with the new connector.
 
 ### More
 
-Easily add additional connectors as needed to the Simple Data Pipe using either of the above approaches. If you'll [create a custom connector](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), remember that for a connectors to be properly recognized and made usable within the Simple Data it needs to make use of the [simple-data-pipe-sdk](https://github.com/ibm-cds-labs/simple-data-pipe-sdk) Connector API.
+Easily add additional connectors as needed to the Simple Data Pipe using either of the above approaches. If you'll [create a custom connector](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/), remember that for Simple Data Pipe to recognize and use a connector properly, the connector must use the [simple-data-pipe-sdk](https://github.com/ibm-cds-labs/simple-data-pipe-sdk) Connector API.
 
 More resources: 
 
