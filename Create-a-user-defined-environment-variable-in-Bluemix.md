@@ -3,7 +3,7 @@ Add an environment variable to your Simple Data Pipe app in one of 2 ways. You c
 
 <ul> 
 <li><a href="#cf">use Cloud Foundry</a><p>or</p></li>
-<li><a href="#bluemix">use the Bluemix web console</a></li>
+<li><a href="#bluemix">use the Bluemix user interface</a></li>
 </ul>
 
 <a name="cf"></a>
@@ -38,7 +38,7 @@ The following example illustrates how to create an environment variable WEATHER 
 
 
 <a name="bluemix"></a>
-##Use the Bluemix Web Console
+##Use the Bluemix user interface
 
 How to create a user-defined environment variable in the Bluemix Web Console (for a previously deployed Simple Data Pipe application).
 
