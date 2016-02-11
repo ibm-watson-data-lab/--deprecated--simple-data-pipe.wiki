@@ -28,7 +28,7 @@ To install a connector remotely on Bluemix DevOps:
 5. Click on __package.json__.
 6. Edit the __[package.json](https://docs.npmjs.com/files/package.json)__ to add the connector (or connectors) to the _dependencies_. list. 
 
-Example 1: To add the sample connector:  
+Example 1: To add the [sample connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/wiki/Simple-Data-Pipe-Sample-Connector-Test-Drive):  
 
   ```
  "dependencies": {   
