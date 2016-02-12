@@ -6,13 +6,11 @@ This page provides documentation on how to configure the simple data pipe projec
 The first step is to deploy the pipes application on Bluemix. Please follow the tutorial here [Simple Data Pipe Tutorial](https://developer.ibm.com/clouddataservices/simple-data-pipe/).
 The next step is to clone and prep the project on your local environment:  
  
-`
- git clone https://github.com/ibm-cds-labs/pipes.git  
-`  
-then install all the node and bower dependencies:  
-`
- npm install
-`
+````
+ $ git clone https://github.com/ibm-cds-labs/simple-data-pipe.git  
+ $ cd simple-data-pipe
+ $ npm install
+````
 
 If all goes well, you are now ready to go to the next step which is to configure your local environment to work with Bluemix.
 
