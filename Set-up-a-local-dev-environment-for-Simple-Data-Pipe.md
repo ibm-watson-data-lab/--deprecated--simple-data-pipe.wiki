@@ -22,33 +22,36 @@ The application will bind to the services at runtime and call various APIs with 
 
 **A word about how to set configuration parameters**  
 There are 2 ways to set configuration parameters:  
-1. Use environment variables. For example, on linux you can use "export VAR=value" or on Windows "set VAR=value"  
-2. Use nconfig json configuration file (see [this page](https://github.com/ibm-cds-labs/pipes/wiki/Increase-your-developer-productivity-on-Bluemix) for more information on this method)  
+ * Use environment variables. For example, on linux you can use "export VAR=value" or on Windows "set VAR=value"  
+ * Use nconfig json configuration file (see [this page](https://github.com/ibm-cds-labs/pipes/wiki/Increase-your-developer-productivity-on-Bluemix) for more information on this method)  
 
 **On to the configuration steps**  
-(Note: we'll use the nconfig method, but you could as easily use the environment variables method to do this step)  
-In the Bluemix instance, go to the Environment Variables page for the pipe app. From there: 
-1. Go to User Defined tab and add the following: START_PROXY=true. The app will restart automatically.  
-2. Go to the VCAP_SERVICES tab and click on the copy icon on the top right (we'll use taht in the step below)  
+> Note: we'll use the nconfig method, but you could as easily use the environment variables method to do this step
+
+1. Open the [Bluemix Web console](https://console.ng.bluemix.net/).
+2. Open the _DASHBOARD_, locate the _simple-data-pipe_ application tile and click it.
+3. Select __Environment Variables__ from the _Overview_ section.
+4. Open the _VCAP_SERVICES_ tab.
+5. Click on the copy icon on the top right - you'll need the service to configure connectivity in your local environment.
 
 In your local environment:  
 1. Create a folder of your choice (e.g. /Users/dtaieb/pipeConfig ) on your local drive (note: this folder is private to your environment, make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).  
-2. Create a file called vcap.json in the private folder, create a JSON structure that has a field named DEV_VCAP_CONFIG with a value corresponding to the content of the VCAP_SERVICES you copied from the step above. eg:   
+2. Create a file called vcap.json in the private folder, create a JSON structure that has a field named DEV_VCAP_CONFIG with a value corresponding to the content of the VCAP_SERVICES you copied in the Bluemix Web console. e.g.:   
 ```javascript
-{"DEV_VCAP_CONFIG":
-{
-   "cloudantNoSQLDB": [
-      {
-         "name": "sdp-cloudant-service",
-         "label": "cloudantNoSQLDB",
-         "plan": "Shared",
-         "credentials": {
-            ...
-         }
-      }
-   ]
-}
-}
+  { "DEV_VCAP_CONFIG":
+                      {
+                       "cloudantNoSQLDB": [
+                                           {
+                                            "name": "sdp-cloudant-service",
+                                            "label": "cloudantNoSQLDB",
+                                            "plan": "Shared",
+                                            "credentials": {
+                                                             ...
+                                             }
+                                           }
+                                          ]
+                      }
+  }
 ```  
 3. Create a file called pipes.json in the same directory with the following contents:  
 (note: do not copy the comments as they would make the JSON invalid)
