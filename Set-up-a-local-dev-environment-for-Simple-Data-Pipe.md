@@ -12,15 +12,13 @@ The next step is to clone and prep the project on your local environment:
  $ npm install
 ````
 
+**Run the project locally as if it was running on Bluemix**  
+Out of the box Simple Data Pipe requires to be bound to a Cloudant NoSQL service instance.  Note that additional Bluemix service instances may be required if you use custom connectors that declare service dependencies -- the connector's README will identify those services.
+
 If all goes well, you are now ready to go to the next step which is to configure your local environment to work with Bluemix.
 
-**Run the project locally as if it was running on Bluemix**  
-Simple Data Pipes requires to be bound to 3 service instances:  
-1. Cloudant NoSQL  
-2. DataWorks  
-3. DashDB  
-The application will bind to the services at runtime and call various apis with the url endpoints registered in the VCAP_SERVICES. The goal is to easily make the VCAP_SERVICES configuration available locally with little to no change to the code so that you can run and debug locally while making api calls to the service instances.
-There is however another issue with this flow: some service instances like DataWorks use endpoints with private Softlayer IPs which can only be reached when running on Bluemix. To circumvent this problem, the DataWorks nodejs client library can be configured to automatically run a proxy that will automatically read the service definition and proxy the request as appropriate. We'll go into more details in a future blog, but for now I'll show the configuration variable needed to start the proxy on Bluemix and use it in the local environment.
+The application will bind to the services at runtime and call various APIs with the URL endpoints registered in the VCAP_SERVICES. The goal is to easily make the VCAP_SERVICES configuration available locally with little to no change to the code so that you can run and debug locally while making API calls to the service instances.
+
 
 **A word about how to set configuration parameters**  
 There are 2 ways to set configuration parameters:  
@@ -41,31 +39,11 @@ In your local environment:
 {
    "cloudantNoSQLDB": [
       {
-         "name": "pipes-cloudant-service",
+         "name": "sdp-cloudant-service",
          "label": "cloudantNoSQLDB",
          "plan": "Shared",
          "credentials": {
             ...
-         }
-      }
-   ],
-   "dashDB": [
-      {
-         "name": "pipes-dashdb-service",
-         "label": "dashDB",
-         "plan": "Entry",
-         "credentials": {
-            ...
-         }
-      }
-   ],
-   "DataWorks": [
-      {
-         "name": "pipes-dataworks-service",
-         "label": "DataWorks",
-         "plan": "free",
-         "credentials": {
-           ...
          }
       }
    ]
@@ -76,17 +54,16 @@ In your local environment:
 (note: do not copy the comments as they would make the JSON invalid)
 ``` javascript
 {
-	"USE_PROXY": "https://mypipes.mybluemix.net",   //Route for your app on Bluemix
 	"DEV_PORT" : 8082    //Local port for your app running locally
 }
 ```  
-4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
+4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. `NODE_CONFIG=/Users/dtaieb/pipeConfig`  
 5. Export the following variable: HOME=<path to your home directory> e.g. 
-HOME=/Users/dtaieb  
+`HOME=/Users/dtaieb` 
 
-That's it, you can now run the app locally using the following command (from the root folder of the local pipes projects)  
+That's it, you can now run the app locally using the following command (from the root folder of the local Simple Data Pipe project)  
 `
   node server
 `  
-If all goes well, you should be able to access the pipes projects using https://localhost:8082 address on your favorite browser. The application will use the services you've deployed on your Bluemix instance.
+If all goes well, you should be able to access the pipes projects using `https://localhost:8082` address on your favorite browser. The application will use the services you've deployed on your Bluemix instance.
 You can then debug your node application using node_inspector (more info on node-inspector [here](https://github.com/node-inspector/node-inspector) )
