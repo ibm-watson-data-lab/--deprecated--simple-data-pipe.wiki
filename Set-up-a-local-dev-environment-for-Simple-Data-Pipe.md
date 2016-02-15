@@ -40,8 +40,9 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 1. In your local environment, create a folder of your choice (like /Users/dtaieb/pipeConfig ) on your local drive. 
    >**Note:** This folder is private to your environment. Make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).  
 
-2. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like:   
-```javascript
+2. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like: 
+  
+    ```javascript
   { "DEV_VCAP_CONFIG":
                       {
                        "cloudantNoSQLDB": [
@@ -56,7 +57,8 @@ Again, we'll use the nconfig method, but you could as easily use the environment
                                           ]
                       }
   }
-```  
+    ```  
+
 3. In the same directory, create a file called pipes.json, with the following contents:  
    >**Note:** Do not copy the comments as they would make the JSON invalid.
    
