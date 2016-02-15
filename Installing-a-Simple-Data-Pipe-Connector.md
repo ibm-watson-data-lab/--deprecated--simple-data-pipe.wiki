@@ -32,7 +32,7 @@ Example 1: To add the [sample connector](https://github.com/ibm-cds-labs/simple-
 
   ```
  "dependencies": {   
-"simple-data-pipe-connector-template": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-template.git"
+"simple-data-pipe-connector-template": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-template.git",
      "async": "^1.2.1",
      ...
  },
