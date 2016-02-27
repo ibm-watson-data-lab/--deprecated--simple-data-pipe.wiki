@@ -1,8 +1,11 @@
 ##Introduction  
-As a developer working on Bluemix applications, it is very important that you are able to edit, run and debug your code locally, so that you can be as productive as possible. This page provides documentation on how to configure the simple data pipe project for local development. It is assumed to the reader is familiar with development of Node.js-based projects and associated tools (like npm, node, bower, etc...). Therefore, we'll focus the discussion on the configuration specific to running Simple Data Pipe locally.
+As a developer working on Bluemix applications, it is very important that you are able to edit, run and debug your code locally, so that you can be as productive as possible.
+
+This page provides documentation on how to configure the simple data pipe project for local development. It is assumed that the reader is familiar with development of Node.js-based projects and associated tools (like npm, node, bower, etc...). Therefore, we'll focus the discussion on the configuration specific to running Simple Data Pipe locally.
 
 ##Deploy and clone 
 The first step is to deploy the Simple Data Pipe application on Bluemix. Please follow the tutorial here [Simple Data Pipe Tutorial](https://developer.ibm.com/clouddataservices/simple-data-pipe/).
+
 The next step is to clone and prep the project on your local environment:  
  
 ````
@@ -12,7 +15,7 @@ The next step is to clone and prep the project on your local environment:
 ````
 
 **Run the project locally as if it were running on Bluemix**  
-Out of the box, Simple Data Pipe must be bound to a Cloudant NoSQL service instance.  The app may need additional Bluemix service instances, if you use custom connectors that declare service dependencies--the connector's README will identify those services.
+Out of the box, Simple Data Pipe must be bound to a Cloudant NoSQL service instance. The app may need additional Bluemix service instances, if you use custom connectors that declare service dependencies -- the connector's README will identify those services.
 
 If all goes well, you are now ready to go to the next step which is to configure your local environment to work with Bluemix.
 
@@ -83,4 +86,4 @@ That's it! You can now run the app locally using the following command (from the
   node server
 `  
 
-If all goes well, you should be able to access your Simple Data Pipe projects using `https://localhost:8082` address on your favorite browser. The application uses the services you've deployed on your Bluemix instance. You can then debug your node app using node_inspector ([more on node-inspector](https://github.com/node-inspector/node-inspector)).
+If all goes well, you should be able to access your Simple Data Pipe project using `https://localhost:8082` address on your favorite browser. The application uses the services you've deployed on your Bluemix instance. You can then debug your node app using node_inspector ([more on node-inspector](https://github.com/node-inspector/node-inspector)).
