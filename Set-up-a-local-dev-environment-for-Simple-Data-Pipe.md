@@ -1,9 +1,8 @@
 ##Introduction  
-As a developer working on Bluemix applications, it is very important that you are able to edit, run and debug your code locally, so that you can be as productive as possible.  
-This page provides documentation on how to configure the simple data pipe project for local development. It is assumed to the reader is familiar with development of Node.js-based projects and associated tools (like npm, node, bower, etc...). Therefore, we'll focus the discussion on the configuration specific to running Simple Data Pipe locally.
+As a developer working on Bluemix applications, it is very important that you are able to edit, run and debug your code locally, so that you can be as productive as possible. This page provides documentation on how to configure the simple data pipe project for local development. It is assumed to the reader is familiar with development of Node.js-based projects and associated tools (like npm, node, bower, etc...). Therefore, we'll focus the discussion on the configuration specific to running Simple Data Pipe locally.
 
 ##Deploy and clone 
-The first step is to deploy the pipes application on Bluemix. Please follow the tutorial here [Simple Data Pipe Tutorial](https://developer.ibm.com/clouddataservices/simple-data-pipe/).
+The first step is to deploy the Simple Data Pipe application on Bluemix. Please follow the tutorial here [Simple Data Pipe Tutorial](https://developer.ibm.com/clouddataservices/simple-data-pipe/).
 The next step is to clone and prep the project on your local environment:  
  
 ````
@@ -42,7 +41,7 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 
 2. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like: 
   
-    ```javascript
+```javascript
 { "DEV_VCAP_CONFIG":
     {
         "cloudantNoSQLDB": [
@@ -57,14 +56,14 @@ Again, we'll use the nconfig method, but you could as easily use the environment
         ]
     }
 }
-    ```  
+```  
 
 3. In the same directory, create a file called pipes.json, with the following contents:  
    >**Note:** Do not copy the comments as they would make the JSON invalid.
    
-    ``` javascript
+``` javascript
 {
-	"DEV_PORT" : 8082    //Local port for your app running locally
+    "DEV_PORT" : 8082    //Local port for your app running locally
 }
 ```  
 4. Export the following variable: `NODE_CONFIG=<path to your private directory>` 
@@ -84,5 +83,4 @@ That's it! You can now run the app locally using the following command (from the
   node server
 `  
 
-If all goes well, you should be able to access the pipes projects using `https://localhost:8082` address on your favorite browser. The application uses the services you've deployed on your Bluemix instance.
-You can then debug your node app using node_inspector ([more on node-inspector](https://github.com/node-inspector/node-inspector)).
+If all goes well, you should be able to access your Simple Data Pipe projects using `https://localhost:8082` address on your favorite browser. The application uses the services you've deployed on your Bluemix instance. You can then debug your node app using node_inspector ([more on node-inspector](https://github.com/node-inspector/node-inspector)).
