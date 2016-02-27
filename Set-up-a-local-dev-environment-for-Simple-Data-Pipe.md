@@ -43,20 +43,20 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 2. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like: 
   
     ```javascript
-  { "DEV_VCAP_CONFIG":
-                      {
-                       "cloudantNoSQLDB": [
-                                           {
-                                            "name": "sdp-cloudant-service",
-                                            "label": "cloudantNoSQLDB",
-                                            "plan": "Shared",
-                                            "credentials": {
-                                                             ...
-                                             }
-                                           }
-                                          ]
-                      }
-  }
+{ "DEV_VCAP_CONFIG":
+    {
+        "cloudantNoSQLDB": [
+            {
+                "name": "sdp-cloudant-service",
+                "label": "cloudantNoSQLDB",
+                "plan": "Shared",
+                "credentials": {
+                    ...
+                }
+            }
+        ]
+    }
+}
     ```  
 
 3. In the same directory, create a file called pipes.json, with the following contents:  
