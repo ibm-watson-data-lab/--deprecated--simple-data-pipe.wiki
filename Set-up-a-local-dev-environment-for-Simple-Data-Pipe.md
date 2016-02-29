@@ -61,7 +61,7 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 }
 ```  
 
-3. In the same directory, create a file called pipes.json, with the following contents:  
+3. In the same directory, create a file called `simple-data-pipe.json`, with the following contents:  
    >**Note:** Do not copy the comments as they would make the JSON invalid.
    
 ``` javascript
