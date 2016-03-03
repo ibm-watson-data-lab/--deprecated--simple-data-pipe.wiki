@@ -4,6 +4,11 @@ The [Simple Data Pipe](https://developer.ibm.com/clouddataservices/simple-data-p
 
 Once you've found or created the connector you want, you must install it into your Simple Data Pipe app. 
 
+### Provision services required by the connector
+Out of the box, the Simple Data Pipe application only utilizes the Cloudant NoSQL database service in Bluemix. Additional services may be required by connectors. Refer to the connector's README for details on how to provision them, _before_ installing the connector.
+
+> A connector will not be loaded if its prerequisite services are not bound to the Simple Data Pipe application.
+
 Depending on how you like to work and your Simple Data Pipe environment, install your connector in one of 2 ways. You can :
 
 * __<a href="#bm">install using Bluemix DevOps web interface</a>__ and edit code remotely on  the IBM Bluemix DevOps Services Web interface then deployed.
@@ -76,7 +81,7 @@ To install a connector locally via Cloud Foundry:
 
 1. In Cloud Foundry, open a command line.
 2. Switch into Simple Data Pipe repository directory: `cd simple-data-pipe`.
-2. Install the connector with __[npm](https://docs.npmjs.com/cli/install)__.  
+3. Install the connector with __[npm](https://docs.npmjs.com/cli/install)__.  
 
 	For example, with a connector in Github:
 	```
@@ -90,13 +95,51 @@ To install a connector locally via Cloud Foundry:
 	
     >_**Note:** Using `npm link` adds a symlink in the **pipes/nodes\_modules** directory. This allows for updates to the connector to be immediately available to your Simple Data Pipe. Alternatively, you can use `npm install` to install a copy of the connector in Simple Data Pipe. But, when the connector is updated, you need to re-run `npm install` to pick up the changes._
 
-3. Log into Bluemix inserting your _[org]_ and _[space]_ values in this command:
+
+4. Edit the __[package.json](https://docs.npmjs.com/files/package.json)__ to add the connector (or connectors) to the _dependencies_ list. Refer to the connector's README file for connector specific details.
+
+  Example 1: To add the [sample connector](https://github.com/ibm-cds-labs/simple-data-pipe-connector-template/wiki/Simple-Data-Pipe-Sample-Connector-Test-Drive):  
+
+  ```
+ "dependencies": {   
+"simple-data-pipe-connector-template": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-template.git",
+     "async": "^1.2.1",
+     ...
+ },
+  ```
+
+  Example 2: To add the Reddit connector:  
+
+  ```
+ "dependencies": {   
+     "simple-data-pipe-connector-reddit": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit.git",
+     "async": "^1.2.1",
+     ...
+ },
+  ```
+
+ Example 3: To add both the Reddit and SugarCRM connectors: 
+
+ ```
+ "dependencies": {   
+     "simple-data-pipe-connector-reddit": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-reddit.git",
+     "simple-data-pipe-connector-sugarcrm": "https://github.com/ibm-cds-labs/simple-data-pipe-connector-sugarcrm.git",
+     "async": "^1.2.1",
+     ...
+ },
+ ```
+	
+ > _**Note:** Be sure to end the line above with a comma and follow proper JSON syntax._  
+
+6. Save the changes.
+
+7. Log into Bluemix inserting your _[org]_ and _[space]_ values in this command:
 
 	```
 	cf login -a https://api.ng.bluemix.net -o [org] -s [space]
 	```
 
-4. Push the Simple Data Pipe application:
+8. Push the Simple Data Pipe application:
 
 	```
 	cf push -f manifest.yml
@@ -114,6 +157,7 @@ The updated Simple Data Pipe is now available in Bluemix with the new connector.
 
 ##### Connector not available in Simple Data Pipes UI  
 
+* Inspect the Simple Data Pipe log file (e.g. by running `cf logs simple-data-pipe --recent`) for an error message indicating that the connector was not loaded because a prerequisite service was missing.
 * Check browser for JavaScript errors
 * Check development environment console for errors when starting Simple Data Pipe
 * Confirm connector JavaScript file name is `index.js`
