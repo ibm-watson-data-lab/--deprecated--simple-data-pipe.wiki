@@ -25,10 +25,10 @@ The application will bind to the services at runtime and call various APIs with 
 
 
 **How to set configuration parameters**  
-There are 2 ways to set configuration parameters:
+There are two ways to set configuration parameters:
   
  * Use environment variables. For example, on Linux you can use `export VAR=value` or on Windows `set VAR=value`  
- * Use nconfig json configuration file (that's the solution we'll use in these steps).  
+ * Use nconfig JSON configuration file (that's the solution we'll use in these steps).  
 
 **On to the configuration steps**  
 Again, we'll use the nconfig method, but you could as easily use the environment variables method to do this step
@@ -38,7 +38,7 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 3. Select __Environment Variables__ from the _Overview_ section.
 4. Open the VCAP\_SERVICES tab.
 5. Click on the copy icon on the top right - you'll need the service to configure connectivity in your local environment.
-6. In your local environment, create a folder of your choice (like /Users/dtaieb/pipeConfig ) on your local drive.
+6. In your local environment, create a folder of your choice (like `/Users/dtaieb/pipeConfig`) on your local drive.
 
     >**Note:** This folder is private to your environment. Make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).
 7. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like: 
