@@ -27,7 +27,7 @@ The application will bind to the services at runtime and call various APIs with 
 **How to set configuration parameters**  
 There are 2 ways to set configuration parameters:
   
- * Use environment variables. For example, on linux you can use `export VAR=value` or on Windows `set VAR=value`  
+ * Use environment variables. For example, on Linux you can use `export VAR=value` or on Windows `set VAR=value`  
  * Use nconfig json configuration file (that's the solution we'll use in these steps).  
 
 **On to the configuration steps**  
