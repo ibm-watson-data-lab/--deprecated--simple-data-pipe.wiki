@@ -39,33 +39,35 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 4. Open the VCAP\_SERVICES tab.
 5. Click on the copy icon on the top right - you'll need the service to configure connectivity in your local environment.
 6. In your local environment, create a folder of your choice (like /Users/dtaieb/pipeConfig ) on your local drive.
-   >**Note:** This folder is private to your environment. Make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).
+
+    >**Note:** This folder is private to your environment. Make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).
 7. In the private folder, create a file called vcap.json. In it, create a JSON structure that has a field named DEV\_VCAP\_CONFIG with a value corresponding to the content of the VCAP\_SERVICES you copied in the Bluemix Web console, like: 
   
     ```javascript
-{ "DEV_VCAP_CONFIG":
-    {
-        "cloudantNoSQLDB": [
-            {
-                "name": "sdp-cloudant-service",
-                "label": "cloudantNoSQLDB",
-                "plan": "Shared",
-                "credentials": {
-                    ...
+    { "DEV_VCAP_CONFIG":
+        {
+            "cloudantNoSQLDB": [
+                {
+                    "name": "sdp-cloudant-service",
+                    "label": "cloudantNoSQLDB",
+                    "plan": "Shared",
+                    "credentials": {
+                        ...
+                    }
                 }
-            }
-        ]
+            ]
+        }
     }
-}
     ```  
 
 8. In the same directory, create a file called `simple-data-pipe.json`, with the following contents.
+
     > **Note:** Do not copy the comments as they would make the JSON invalid.
 
     ``` javascript
-{
-    "DEV_PORT" : 8082    //Local port for your app running locally
-}
+    {
+        "DEV_PORT" : 8082    //Local port for your app running locally
+    }
     ```
 
 9. Export the following variable: `NODE_CONFIG=<path to your private directory>` 
@@ -79,7 +81,7 @@ Again, we'll use the nconfig method, but you could as easily use the environment
     
     `HOME=/Users/dtaieb` 
 
-    > **Note for Mac users:** To persist these variables between terminal sessions, add them to your `.bash_profile` via your favorite text editor like so: `nano ~/.bash_profile`. Check your environment variables using the `printenv` command.
+    > **Note for Mac users:** To persist these variables between Terminal sessions, add them to your `.bash_profile` via your favorite text editor like so: `nano ~/.bash_profile`. Check your environment variables using the `printenv` command.
 
 That's it! You can now run the app locally using the following command (from the root folder of the local Simple Data Pipe project)
   
