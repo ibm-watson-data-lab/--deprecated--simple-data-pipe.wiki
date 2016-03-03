@@ -61,9 +61,10 @@ Again, we'll use the nconfig method, but you could as easily use the environment
 }
 ```  
 
-3. In the same directory, create a file called `simple-data-pipe.json`, with the following contents:
+3. In the same directory, create a file called `simple-data-pipe.json`, with the following contents.
+
 > **Note:** Do not copy the comments as they would make the JSON invalid.
-   
+
 ``` javascript
 {
     "DEV_PORT" : 8082    //Local port for your app running locally
@@ -80,7 +81,7 @@ Again, we'll use the nconfig method, but you could as easily use the environment
     
    `HOME=/Users/dtaieb` 
 
-> **Note for Mac users:** To persist these variables between terminal sessions, add them to your `.bash_profile` via your favorite text editor, such as `nano ~/.bash_profile`. Check your environment variables using the `printenv` command.
+> **Note for Mac users:** To persist these variables between terminal sessions, add them to your `.bash_profile` via your favorite text editor like so: `nano ~/.bash_profile`. Check your environment variables using the `printenv` command.
 
 That's it! You can now run the app locally using the following command (from the root folder of the local Simple Data Pipe project)
   
