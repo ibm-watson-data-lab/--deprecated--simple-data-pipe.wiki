@@ -158,6 +158,12 @@ The updated Simple Data Pipe is now available in Bluemix with the new connector.
 ##### Connector not available in Simple Data Pipes UI  
 
 * Inspect the Simple Data Pipe log file (e.g. by running `cf logs simple-data-pipe --recent`) for an error message indicating that the connector was not loaded because a prerequisite service was missing.
+  ```
+  ERROR: Connector reddit in module simple-data-pipe-connector-reddit requires service { service_name: 'tone_analyzer',
+  service_plan: 'beta', instance_name: 'tone analyzer',  vcap_env_service_alias: 'WATSON_TONE_ANALYZER' }
+  ERROR: Connector reddit version 0.1.1 was not loaded due to missing service dependencies.
+  ```
+
 * Check browser for JavaScript errors
 * Check development environment console for errors when starting Simple Data Pipe
 * Confirm connector JavaScript file name is `index.js`
