@@ -34,9 +34,8 @@ There are two ways to set configuration parameters:
 Again, we'll use the nconfig method, but you could as easily use the environment variables method to do this step
 
 1. Open the [Bluemix Web console](https://console.ng.bluemix.net/).
-2. Open the DASHBOARD, locate the _simple-data-pipe_ application tile and click it.
-3. Select __Environment Variables__ from the _Overview_ section.
-4. Open the VCAP\_SERVICES tab.
+2. Open the DASHBOARD, locate the _simple-data-pipe_ application tile and click it (if in list view, switch to tile view)
+3. Select __Environment Variables__ from the _Runtime_ section.
 5. Click on the copy icon on the top right - you'll need the service to configure connectivity in your local environment.
 6. In your local environment, create a folder of your choice (like `/Users/dtaieb/pipeConfig`) on your local drive.
 
